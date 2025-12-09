@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayah's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #ecf0f1;
+  display: flex;
+  color: #2c3e50;
+}
+
+h1, h6 {
+  font-family: 'DM Serif Display', serif;
+}
+
+h6 {
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 60px;
+  background-color: #2c3e50;
+  overflow-x: hidden;
+  transition: width 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar:hover {
+  width: 260px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sidebar-header img {
+  width: 30px;
+  height: 30px;
+}
+
+.sidebar-header h2 {
+  color: white;
+  font-size: 20px;
+  margin-left: 10px;
+  display: none;
+}
+
+.sidebar:hover .sidebar-header h2 {
+  display: block;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.nav-button:hover {
+  background-color: #34495e;
+  transform: translateX(5px);
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+}
+
+.nav-label {
+  display: none;
+}
+
+.sidebar:hover .nav-label {
+  display: inline;
+}
+
+.main-content {
+  margin-left: 60px;
+  padding: 20px;
+  flex-grow: 1;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar:hover ~ .main-content {
+  margin-left: 260px;
+}
+
+section {
+  padding: 80px 40px;
+  min-height: 100vh;
+  border-bottom: 1px solid #bdc3c7;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+section:nth-child(even) {
+  background-color: #f7f9fa;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section h1 {
+  font-size: 36px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+section h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #2c3e50;
+  margin-top: 8px;
+}
+
+section p {
+  font-size: 18px;
+  margin-bottom: 1rem;
+}
+
+ul {
+  margin-left: 24px;
+  margin-bottom: 1rem;
+}
+
+ul li {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 80px 40px;
+}
+
+#home h1 {
+  font-size: 160px;
+  margin-bottom: 40px;
+}
+
+.profile-photo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 500px;
+  width: 35vw;
+}
+
+.profile-photo {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 16px rgba(44, 62, 80, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.05);
+}
+
+@media screen and (max-width: 768px) {
+  #home {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  #home h1 {
+    font-size: 80px;
+    margin-bottom: 20px;
+  }
+
+  h6 {
+    font-size: 22px;
+  }
+
+  section h1 {
+    font-size: 28px;
+  }
+
+  section p, ul li {
+    font-size: 16px;
+  }
+
+  .profile-photo-container {
+    margin-top: 30px;
+    width: 60vw;
+    max-width: 250px;
+  }
+
+  .sidebar {
+    width: 50px;
+  }
+
+  .sidebar:hover {
+    width: 200px;
+  }
+
+  .sidebar:hover ~ .main-content {
+    margin-left: 200px;
+  }
+
+  .nav-button {
+    font-size: 14px;
+    padding: 14px 18px;
+  }
+
+  .sidebar-header h2 {
+    font-size: 30px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="nav.png" alt="Icon">
+      <h2>Navigation</h2>
+    </div>
+    <a href="#home" class="nav-button"><img src="home.png" class="nav-icon"><span class="nav-label">Home</span></a>
+    <a href="#about" class="nav-button"><img src="user.png" class="nav-icon"><span class="nav-label">About Me</span></a>
+    <a href="#education" class="nav-button"><img src="educ.png" class="nav-icon"><span class="nav-label">Education</span></a>
+    <a href="#skills" class="nav-button"><img src="skill.png" class="nav-icon"><span class="nav-label">Skills</span></a>
+    <a href="#projects" class="nav-button"><img src="achieve.png" class="nav-icon"><span class="nav-label">Projects</span></a>
+    <a href="#experience" class="nav-button"><img src="review.png" class="nav-icon"><span class="nav-label">Experience</span></a>
+    <a href="#gallery" class="nav-button"><img src="gallery.png" class="nav-icon"><span class="nav-label">Gallery</span></a>
+    <a href="#contact" class="nav-button"><img src="phone.png" class="nav-icon"><span class="nav-label">Contact</span></a>
+    <a href="#blog" class="nav-button"><img src="updated.png" class="nav-icon"><span class="nav-label">Blog</span></a>
+  </div>
+
+  <div class="main-content">
+    <section id="home">
+      <div style="max-width: 60%; padding-right: 20px;">
+        <h6>Welcome to my</h6>
+        <h1>Portfolio</h1>
+        <p>Crafted with clarity, curiosity, and code.</p>
+      </div>
+      <div class="profile-photo-container">
+        <img src="max.jpg" alt="Your Photo" class="profile-photo">
+      </div>
+    </section>
+
+    <section id="about">
+      <h1>About Me</h1>
+      <p>I’m a cyclist who loves nature and traveling. I enjoy biking, online games, basketball, and exploring new places for fresh adventures. I blend my personal interests with technical growth to build meaningful web experiences.</p>
+    </section>
+
+    <section id="education">
+      <h1>Education</h1>
+      <p><strong>Technical-Vocational-Livelihood Track</strong><br>Santa Barbara National High School<br>Graduated: 2019–2020</p>
+      <p><strong>Bachelor in Information Technology</strong><br>PHINMA University of Iloilo<br>Expected Graduation: 2026</p>
+    </section>
+
+    <section id="skills">
+      <h1>Skills</h1>
+      <ul>
+        <li>HTML & CSS (Responsive Design)</li>
+        <li>Python & Java Fundamentals</li>
+        <li>Simple Backend Development</li>
+        <li>Team Collaboration</li>
+        <li>Creative Layout Customization</li>
+      </ul>
+    </section>
+
+       <section id="projects">
+      <h1>Projects</h1>
+      <ul>
+        <li><strong>Inventory System</strong> – Python backend with HTML/CSS frontend</li>
+        <li><strong>Landing Page</strong> – Login and registration using PHP</li>
+        <li><strong>Calculator</strong> – Built with HTML, CSS, and JavaScript functions</li>
+        <li><strong>Movie Website</strong> – Static layout showcasing movie posters</li>
+        <li><strong>Flower Shop</strong> – Simple e-commerce layout using HTML/CSS</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h1>Experience</h1>
+      <p>Participated in CITE Week, showcasing teamwork and creativity through web design challenges.</p>
+      <p>Built a Python backend project for hands-on learning in server-side logic and data handling.</p>
+    </section>
+
+    <section id="gallery">
+      <h1>Gallery</h1>
+      <p>Here are a few snapshots from my recent projects and layouts:</p>
+      <ul>
+        <li>Flower Shop UI</li>
+        <li>Movie Poster Grid</li>
+        <li>Calculator Interface</li>
+        <li>Simple Login Page</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h1>Contact</h1>
+      <p>Email: <a href="mailto:maximo.suamen@phinmaed.com">maximo.suamen@phinmaed.com</a></p>
+      <p>Phone: 0963-985-3975</p>
+      <p>Facebook: <a href="https://www.facebook.com/ze.ah.12935" target="_blank">facebook.com/ze.ah.12935</a></p>
+    </section>
+
+    <section id="blog">
+      <h1>Blog / Updates</h1>
+      <p>Coming soon: tutorials, reflections, and updates on my journey in tech and design.</p>
+    </section>
+  </div>
+
+</body>
+</html>

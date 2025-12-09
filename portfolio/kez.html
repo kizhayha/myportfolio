@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayah Mandado | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --gradient: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      --glass: rgba(255, 255, 255, 0.3);
+      --text: #2c3e50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gradient);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'DM Serif Display', serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav li {
+      font-size: 1.3rem;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+    .hero h2 {
+      font-size: 6.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.7rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: background 0.3s;
+      font-size: 20px;
+    }
+
+    .btn:hover {
+      background-color: #6c3483;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      scroll-margin-top: 50px;
+    }
+    .section h2 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      text-align: center;
+    }
+    .section p {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .section h3 {
+      font-size: 2.2rem;
+      margin-top: 1.5rem;
+      color: var(--primary);
+    }
+
+    .section li {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .section {
+        scroll-margin-top: 200px;
+      }
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skills-list li {
+      background-color: #ffffff88;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: #ffffffcc;
+      padding: 1rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      background-color: #ffffff44;
+      backdrop-filter: blur(6px);
+      margin-top: 2rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        padding: 1rem;
+        border-radius: 10px;
+        display: none;
+      }
+
+      nav.active ul {
+        display: flex;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-left: auto;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('active');
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById("imageModal");
+      const modalImg = document.getElementById("modalImg");
+      modal.style.display = "block";
+      modalImg.src = src;
+    }
+
+    function closeModal() {
+      document.getElementById("imageModal").style.display = "none";
+    }
+  </script>
+
+  <header>
+    <div class="logo">ADS</div>
+    <div class="header-right">
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <nav id="navbar">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <img src="download.jpg" alt="Ayah's Photo" />
+    <h2>Hello, I'm Keziah Mandado 🌸</h2>
+    <p>Learning AI isn't just about algorithms—it's about understanding how technology can think with us, not for us.</p>
+    <a href="#projects" class="btn">See My Work</a>
+  </section>
+
+    <section id="about" class="section">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>I'm currently studying Information Technology at PHINMA Iloilo. I specialize in layout customization, visual design, and backend exploration with Python, Java, and more...</p>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="card">
+      <h2>Education & Achievements</h2>
+      <h3>🎓 Education</h3>
+      <p><strong>General Academic Strand</strong><br>
+      Bancal National High School<br>
+      Graduated: 2019 - 2020</p>
+      <p><strong>Bachelor in Information Technology</strong><br>
+      PHINMA University of Iloilo<br>
+      Expected Graduation: 2027</p>
+      <br>
+      <h3>🏅 Achievements</h3>
+      <ul class="skills-list">
+        <li>Participated in CITE Week event, showcasing teamwork and creativity</li>
+        <li>Built a Python backend project system with basic server and data handling</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="card">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML & CSS</li>
+        <li>Responsive Design</li>
+        <li>Coding in Python and Java</li>
+        <li>Setting up simple Python backends</li>
+        <li>Collaborating in group projects</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="card">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Inventory Management System</h3>
+          <p>Simple HTML and CSS with Python backend</p>
+        </div>
+        <div class="project-card">
+          <h3>Landing Page</h3>
+          <p>Using PHP in login and sign up</p>
+        </div>
+        <div class="project-card">
+          <h3>E-commerce Website</h3>
+          <p>Simple and easy HTML and CSS structured</p>
+        </div>
+        <div class="project-card">
+          <h3>Calculator</h3>
+          <p>HTML and CSS structured using onclick and appendToDisplay element</p>
+        </div>
+        <div class="project-card">
+          <h3>Movie Simple Website</h3>
+          <p>Simple and easy HTML and CSS structured</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="card">
+      <h2>Project Gallery</h2>
+      <div class="gallery-grid">
+        <img src="flowershop.png" alt="Project 1 Screenshot" onclick="openModal(this.src)" />
+        <img src="movie.png" alt="Project 2 Screenshot" onclick="openModal(this.src)" />
+        <img src="calcu.png" alt="Project 3 Screenshot" onclick="openModal(this.src)" />
+        <img src="gale.png" alt="Project 4 Screenshot" onclick="openModal(this.src)" />
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="card">
+      <h2>Contact</h2>
+      <p>Let’s connect! Email me at <a href="mailto:kezi.mandado.ui@phinmaed.com">kezi.mandado.ui@phinmaed.com</a></p>
+      <p>Contact me: 09639853975</p>
+      <p>Find me on <a href="https://www.facebook.com/ze.ah.12935" target="_blank">Facebook</a></p>
+    </div>
+  </section>
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">← Back</span>
+    <img class="modal-content" id="modalImg" />
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Keziah Mandado. Crafted with 💜 and curiosity. Portfolio project for Advance database system.</p>
+  </footer>
+</body>
+</html>
+
+ 
